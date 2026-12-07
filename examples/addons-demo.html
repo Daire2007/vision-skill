@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/vision add-ons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="engine.css">
+<style>
+:root {
+	--bg: #f4f2ec;
+	--ink: #14161f;
+	--accent: #283583;
+	--accent-2: #2f6b57;
+	--accent-3: #61a83f;
+	--stage: #e7e4dc;
+	--display: "Cormorant Garamond", Georgia, serif;
+	--body: "DM Sans", system-ui, sans-serif;
+}
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8em; width: 100%; }
+.board .card { transition: none; }
+.board .card b { display: block; font-size: 2em; font-family: var(--display); color: var(--accent); }
+.board.ranked { grid-template-columns: 1.6fr 1fr 1fr; }
+.board.ranked .card:nth-child(3) { order: -1; grid-row: span 2; background: var(--accent); color: #fff; }
+.board.ranked .card:nth-child(3) b, .board.ranked .card:nth-child(3) p { color: #fff; }
+.board.ranked .card:nth-child(3) b { font-size: 3em; }
+.board.ranked .card:nth-child(1) { order: 0; }
+.morph { display: grid; grid-template-columns: 14em 1fr; gap: 3em; align-items: center; }
+.morph svg { width: 14em; height: 14em; }
+.shot { width: 15em; aspect-ratio: 16/10; border-radius: 0.6em; background: linear-gradient(135deg, #283583, #2f6b57); color: #fff; display: grid; place-items: center; font-family: var(--display); font-size: 1em; box-shadow: 0 0.6em 2em rgba(20,22,31,.18); }
+.shot-big { width: 34em; font-size: 2.2em; }
+.close-grid { display: flex; align-items: flex-end; gap: 2.5em; }
+.close-grid .qr { width: 6.5em; }
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide dark" data-title="Cover" style="--slide-bg: linear-gradient(135deg, #1b2468, #283583 45%, #2f6b57)">
+	<canvas data-motif="crystal" data-colors="#a5f282,#7be0c3,#9cc2ff" data-opacity="0.42"></canvas>
+	<div class="body bottom">
+		<p class="kicker" data-enter>/vision · add-ons demo</p>
+		<h1 data-split="chars">Decks that move with you</h1>
+		<p class="lead" data-enter>Click, swipe or use the arrow keys. Move your mouse over the crystal.</p>
+	</div>
+	<aside class="notes"><p>Open on the crystal. Wave the mouse over it, tap it to spin it up.</p></aside>
+</section>
+
+<section class="slide" data-title="Marks">
+	<canvas data-motif="crystal" data-place="corner" data-base="#283583" data-colors="#283583,#2f6b57,#61a83f" data-opacity="0.22"></canvas>
+	<div class="head"><p class="kicker" data-enter>01 / Hand-drawn marks</p></div>
+	<div class="body">
+		<h1 data-enter>Point at the bit that <span data-mark="circle" data-mark-step="1">matters</span>, <span data-mark="underline" data-mark-step="2">while you say it</span>.</h1>
+		<p class="lead" data-enter style="margin-top:1.2em">Each click draws the next mark, like <span data-mark="highlight" data-mark-step="3">a pen on a whiteboard</span>.</p>
+	</div>
+	<aside class="notes"><p>Three clicks: circle, underline, highlight.</p></aside>
+</section>
+
+<section class="slide" data-title="Code">
+	<div class="head"><p class="kicker" data-enter>02 / Code walkthrough</p><h2 data-enter>Talk through code a few lines at a time.</h2></div>
+	<div class="body">
+		<pre data-code="sql" data-lines="1-2@1, 3-4@2, 5-6@3"><code>
+			SELECT y.name, COUNT(b.booking_id) AS charters
+			FROM yacht y
+			LEFT JOIN booking b ON b.yacht_id = y.yacht_id
+			    AND b.start_date >= DATE '2026-01-01'
+			GROUP BY y.name
+			ORDER BY charters DESC;
+		</code></pre>
+	</div>
+	<aside class="notes"><p>Example query only. Each click moves the highlight down.</p></aside>
+</section>
+
+<section class="slide" data-title="Diagram">
+	<div class="head"><p class="kicker" data-enter>03 / Diagrams from text</p><h2 data-enter>Write the diagram, the deck draws it.</h2></div>
+	<div class="body">
+		<pre class="mermaid" style="height: 14em">
+			erDiagram
+			  CUSTOMER ||--o{ BOOKING : makes
+			  YACHT ||--o{ BOOKING : "booked in"
+			  SKIPPER ||--o{ BOOKING : crews
+			  YACHT }o--|| MARINA : "berthed at"
+		</pre>
+	</div>
+	<aside class="notes"><p>Example ER diagram. Boxes fade up, then the lines draw in.</p></aside>
+</section>
+
+<section class="slide" data-title="Flip">
+	<div class="head"><p class="kicker" data-enter>04 / Layout flip</p><h2 data-enter>One click and the cards re-rank themselves.</h2></div>
+	<div class="body">
+		<div class="board" data-flip="ranked@1">
+			<div class="card"><b>A</b><p>First idea</p></div>
+			<div class="card"><b>B</b><p>Second idea</p></div>
+			<div class="card"><b>C</b><p>The winner</p></div>
+			<div class="card"><b>D</b><p>Fourth idea</p></div>
+		</div>
+	</div>
+	<aside class="notes"><p>Click once: C jumps to the front and grows.</p></aside>
+</section>
+
+<section class="slide dark" data-title="Morph" style="--slide-bg: #14183a">
+	<div class="body">
+		<div class="morph">
+			<svg viewBox="0 0 100 100" aria-hidden="true">
+				<path data-morph="#m2@1,#m3@2" d="M14 14 H86 V86 H14 Z" fill="#a5f282"/>
+				<path id="m2" d="M50 8 A42 42 0 1 1 49.9 8 Z" style="display:none"/>
+				<path id="m3" d="M50 4 L61 37 L96 37 L68 58 L79 93 L50 72 L21 93 L32 58 L4 37 L39 37 Z" style="display:none"/>
+			</svg>
+			<div>
+				<p class="kicker" data-enter>05 / Shape morph</p>
+				<h2 data-split="words">A shape that changes as the story does.</h2>
+				<p class="lead" data-step="2">Old plan, new plan, finished thing.</p>
+			</div>
+		</div>
+	</div>
+	<aside class="notes"><p>Square, then circle, then star.</p></aside>
+</section>
+
+<section class="slide" data-title="Zoom setup">
+	<div class="head"><p class="kicker" data-enter>06 / Slide-to-slide morph</p><h2 data-enter>Next slide, watch this box.</h2></div>
+	<div class="body"><div class="shot" data-vt="shot">Screenshot</div></div>
+	<aside class="notes"><p>Press next and the box flies into the next slide.</p></aside>
+</section>
+
+<section class="slide" data-title="Zoom">
+	<div class="body center"><div class="shot shot-big" data-vt="shot">Screenshot</div></div>
+	<aside class="notes"><p>Great for zooming into a demo screenshot.</p></aside>
+</section>
+
+<section class="slide dark" data-title="Close" style="--slide-bg: #10162e">
+	<canvas data-motif="globe" data-colors="#a5f282,#7be0c3,#9cc2ff" data-opacity="0.45"></canvas>
+	<div class="body bottom">
+		<p class="kicker" data-enter>07 / 3D motifs and QR codes</p>
+		<div class="close-grid">
+			<h1 data-enter>That's the lot.</h1>
+			<div data-qr="https://gsap.com" data-qr-label="gsap.com" data-enter></div>
+		</div>
+	</div>
+	<aside class="notes"><p>Globe reacts to the mouse; tap it to fire arcs.</p></aside>
+</section>
+
+</main>
+<script src="engine.js"></script>
+</body>
+</html>
